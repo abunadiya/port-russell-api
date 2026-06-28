@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+<%- include('../partials/nav') %>
+
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Utilisateurs</h1>
+    <a href="/users/new" class="btn btn-primary">Nouvel utilisateur</a>
+  </div>
+
+  <% if (message) { %>
+    <div class="alert alert-success"><%= message %></div>
+  <% } %>
+  <% if (error) { %>
+    <div class="alert alert-danger"><%= error %></div>
+  <% } %>
+
+  <div class="card shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-striped mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Nom</th>
+            <th>E-mail</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(function(u) { %>
+            <tr>
+              <td><%= u.username %></td>
+              <td><%= u.email %></td>
+              <td class="text-end">
+                <a href="/users/<%= encodeURIComponent(u.email) %>/edit" class="btn btn-sm btn-outline-primary">Modifier</a>
+                <form action="/users/<%= encodeURIComponent(u.email) %>/delete" method="POST" class="d-inline" onsubmit="return confirm('Supprimer cet utilisateur ?');">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

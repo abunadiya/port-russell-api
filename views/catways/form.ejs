@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+<%- include('../partials/nav') %>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <h1 class="mb-4"><%= editCatway && editCatway.catwayNumber ? 'Modifier catway n°' + editCatway.catwayNumber : 'Nouveau catway' %></h1>
+
+      <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+      <% } %>
+
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <form action="<%= editCatway && editCatway.catwayNumber ? '/catways/' + editCatway.catwayNumber + '/edit' : '/catways' %>" method="POST">
+            <% if (!editCatway || !editCatway.catwayNumber) { %>
+              <div class="mb-3">
+                <label for="catwayNumber" class="form-label">Numéro</label>
+                <input type="number" class="form-control" id="catwayNumber" name="catwayNumber" min="1" value="<%= editCatway ? editCatway.catwayNumber || '' : '' %>" required>
+              </div>
+              <div class="mb-3">
+                <label for="catwayType" class="form-label">Type</label>
+                <select class="form-select" id="catwayType" name="catwayType" required>
+                  <option value="">Choisir...</option>
+                  <option value="short" <%= editCatway && editCatway.catwayType === 'short' ? 'selected' : '' %>>Short</option>
+                  <option value="long" <%= editCatway && editCatway.catwayType === 'long' ? 'selected' : '' %>>Long</option>
+                </select>
+              </div>
+            <% } else { %>
+              <div class="mb-3">
+                <label class="form-label">Numéro</label>
+                <input type="text" class="form-control" value="<%= editCatway.catwayNumber %>" disabled>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Type</label>
+                <input type="text" class="form-control" value="<%= editCatway.catwayType %>" disabled>
+              </div>
+            <% } %>
+            <div class="mb-3">
+              <label for="catwayState" class="form-label">État</label>
+              <input type="text" class="form-control" id="catwayState" name="catwayState" value="<%= editCatway ? editCatway.catwayState || '' : '' %>" required>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+              <a href="/catways" class="btn btn-secondary">Annuler</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

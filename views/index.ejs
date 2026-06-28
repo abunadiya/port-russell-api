@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h1 class="card-title text-primary mb-3">Port de Plaisance Russell</h1>
+          <p class="lead">
+            Bienvenue au Port de Plaisance Russell, situé sur la côte bretonne.
+            Notre port offre 24 postes d'amarrage (catways) pour les bateaux de plaisance,
+            avec des emplacements courts et longs, dans un cadre maritime exceptionnel.
+          </p>
+          <p>
+            Gérez les réservations, les catways et les utilisateurs via notre plateforme sécurisée.
+            Consultez également la <a href="/api-docs" target="_blank">documentation API Swagger</a>.
+          </p>
+        </div>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="h4 mb-3">Connexion</h2>
+          <% if (error) { %>
+            <div class="alert alert-danger"><%= error %></div>
+          <% } %>
+          <form action="/login" method="POST">
+            <div class="mb-3">
+              <label for="email" class="form-label">Adresse e-mail</label>
+              <input type="email" class="form-control" id="email" name="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Mot de passe</label>
+              <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Se connecter</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

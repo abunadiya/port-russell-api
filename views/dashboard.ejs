@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+<%- include('partials/nav') %>
+
+<div class="container">
+  <div class="row mb-4">
+    <div class="col">
+      <h1>Tableau de bord</h1>
+      <p class="text-muted">Bonjour <strong><%= user.username %></strong> — <%= user.email %></p>
+      <p>Date du jour : <strong><%= today %></strong></p>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <a href="/users" class="btn btn-outline-primary w-100 py-3">Gérer les utilisateurs</a>
+    </div>
+    <div class="col-md-4">
+      <a href="/catways" class="btn btn-outline-primary w-100 py-3">Gérer les catways</a>
+    </div>
+    <div class="col-md-4">
+      <a href="/reservations" class="btn btn-outline-primary w-100 py-3">Gérer les réservations</a>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-white">
+      <h2 class="h5 mb-0">Réservations actives</h2>
+    </div>
+    <div class="card-body p-0">
+      <% if (activeReservations.length === 0) { %>
+        <p class="p-3 mb-0 text-muted">Aucune réservation active pour le moment.</p>
+      <% } else { %>
+        <div class="table-responsive">
+          <table class="table table-striped table-hover mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Catway</th>
+                <th>Client</th>
+                <th>Bateau</th>
+                <th>Début</th>
+                <th>Fin</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% activeReservations.forEach(function(reservation) { %>
+                <tr>
+                  <td><%= reservation.catwayNumber %></td>
+                  <td><%= reservation.clientName %></td>
+                  <td><%= reservation.boatName %></td>
+                  <td><%= new Date(reservation.startDate).toLocaleDateString('fr-FR') %></td>
+                  <td><%= new Date(reservation.endDate).toLocaleDateString('fr-FR') %></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

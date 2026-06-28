@@ -1,0 +1,16 @@
+body {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.card {
+  border: none;
+}
+
+.navbar-brand {
+  font-weight: 600;
+}
+
+.table th {
+  font-weight: 600;
+}

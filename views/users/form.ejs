@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+<%- include('../partials/nav') %>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <h1 class="mb-4"><%= editUser && editUser.email ? 'Modifier utilisateur' : 'Nouvel utilisateur' %></h1>
+
+      <% if (error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+      <% } %>
+
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <form action="<%= editUser && editUser.email ? '/users/' + encodeURIComponent(editUser.email) + '/edit' : '/users' %>" method="POST">
+            <div class="mb-3">
+              <label for="username" class="form-label">Nom d'utilisateur</label>
+              <input type="text" class="form-control" id="username" name="username" value="<%= editUser ? editUser.username || '' : '' %>" required>
+            </div>
+            <% if (!editUser || !editUser.email) { %>
+              <div class="mb-3">
+                <label for="email" class="form-label">Adresse e-mail</label>
+                <input type="email" class="form-control" id="email" name="email" value="<%= editUser ? editUser.email || '' : '' %>" required>
+              </div>
+            <% } %>
+            <div class="mb-3">
+              <label for="password" class="form-label">Mot de passe<%= editUser && editUser.email ? ' (laisser vide pour ne pas changer)' : '' %></label>
+              <input type="password" class="form-control" id="password" name="password" <%= editUser && editUser.email ? '' : 'required minlength="6"' %>>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+              <a href="/users" class="btn btn-secondary">Annuler</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
